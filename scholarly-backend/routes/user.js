@@ -4,12 +4,12 @@ const User = require('../models/User');
 const { protect, restrictTo } = require('../middleware/auth');
 const { validatePassword } = require('../utils/validators');
 
-// GET /api/user/me — get current user profile
+// get current user profile
 router.get('/me', protect, (req, res) => {
   res.json({ user: req.user.toSafeObject() });
 });
 
-// PATCH /api/user/me — update profile
+// update profile
 router.patch('/me', protect, async (req, res, next) => {
   try {
     const allowed = ['fullName', 'institution'];
@@ -33,7 +33,7 @@ router.patch('/me', protect, async (req, res, next) => {
   }
 });
 
-// PATCH /api/user/me/password — change password
+// change password
 router.patch('/me/password', protect, async (req, res, next) => {
   try {
     const { currentPassword, newPassword, confirmPassword } = req.body;
@@ -67,7 +67,7 @@ router.patch('/me/password', protect, async (req, res, next) => {
   }
 });
 
-// DELETE /api/user/me — deactivate account
+//deactivate account
 router.delete('/me', protect, async (req, res, next) => {
   try {
     await User.findByIdAndUpdate(req.user._id, { isActive: false });

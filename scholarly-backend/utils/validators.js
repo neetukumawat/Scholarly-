@@ -5,7 +5,7 @@ const validateEmail = (email) => {
 
 const validatePassword = (password) => {
   const errors = [];
-  // For development, only check minimum length
+  
   if (!password || password.length < 6) {
     errors.push('Password must be at least 6 characters long');
   }
